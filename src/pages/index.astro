@@ -1,0 +1,120 @@
+---
+/** Página de inicio: hero + rejilla bento "La naturaleza como lienzo". */
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <!-- ===================================================== HERO ========= -->
+  <section
+    class="relative min-h-[90vh] flex items-center justify-center pb-section-gap pt-16 px-margin-mobile md:px-margin-desktop overflow-hidden"
+  >
+    <!-- Imagen de fondo -->
+    <div class="absolute inset-0 z-0">
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style="background-image: url('/img/inicio-hero.jpg')"
+        role="img"
+        aria-label="Jardín minimalista moderno bañado por la luz suave de la mañana, con helechos verdes y senderos de piedra clara"
+      >
+      </div>
+      <!-- Degradado suave para legibilidad, manteniendo la luminosidad -->
+      <div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent"></div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-8">
+      <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-background">
+        Tu jardín es el reflejo de tu alma
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        Creamos espacios que comunican emociones y transforman tu hogar en un estilo de vida vibrante
+        y natural.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 mt-4">
+        <a
+          class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-full flex items-center justify-center gap-2 hover:-translate-y-1 hover:shadow-ambient transition-all duration-300"
+          href="/contacto"
+        >
+          Contáctanos ahora
+          <span class="material-symbols-outlined icon-filled" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a
+          class="bg-transparent border border-outline text-on-surface font-label-md text-label-md px-8 py-4 rounded-full flex items-center justify-center hover:bg-surface-variant transition-all duration-300"
+          href="/portafolio"
+        >
+          Explorar Portafolio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ BENTO / INTRO ========= -->
+  <section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16 max-w-3xl">
+        <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">
+          La naturaleza como lienzo
+        </h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">
+          Diseñamos con tactilidad moderna y minimalismo orgánico, priorizando el bienestar y la
+          conexión con el entorno natural.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter md:auto-rows-[300px]">
+        <!-- Tarjeta grande -->
+        <article
+          class="md:col-span-8 md:row-span-2 relative rounded-xl overflow-hidden shadow-ambient group min-h-[400px] md:min-h-0"
+        >
+          <img
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            src="/img/inicio-espacios-que-respiran.jpg"
+            alt="Macetas de terracota con plantas colgantes verdes en un patio iluminado por el sol"
+            loading="eager"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-8 text-on-primary">
+            <span
+              class="inline-block bg-tertiary-container/30 backdrop-blur-sm text-on-tertiary-container font-label-md text-label-md px-3 py-1 rounded-full mb-4"
+            >
+              Diseño Sensorial
+            </span>
+            <h3 class="font-headline-md text-headline-md mb-2">Espacios que respiran</h3>
+            <p class="font-body-md text-body-md text-surface-container-low max-w-md">
+              Seleccionamos cada especie vegetal no solo por su estética, sino por su aroma, textura
+              y movimiento con el viento.
+            </p>
+          </div>
+        </article>
+
+        <!-- Tarjeta pequeña 1 -->
+        <article
+          class="md:col-span-4 bg-surface-container rounded-xl p-8 flex flex-col justify-between gap-8 shadow-ambient hover:bg-surface-container-high transition-colors"
+        >
+          <span class="material-symbols-outlined icon-filled text-4xl text-primary" aria-hidden="true">
+            water_drop
+          </span>
+          <div>
+            <h3 class="font-headline-md text-[22px] text-on-surface mb-2">Armonía Hídrica</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Sistemas sostenibles que respetan el ciclo natural del agua.
+            </p>
+          </div>
+        </article>
+
+        <!-- Tarjeta pequeña 2 -->
+        <article
+          class="md:col-span-4 bg-secondary-fixed text-on-secondary-fixed rounded-xl p-8 flex flex-col justify-between gap-8 shadow-ambient"
+        >
+          <span class="material-symbols-outlined text-4xl text-secondary" aria-hidden="true">spa</span>
+          <div>
+            <h3 class="font-headline-md text-[22px] mb-2">Minimalismo Orgánico</h3>
+            <p class="font-body-md text-body-md opacity-90">
+              Líneas limpias que dejan que la biodiversidad sea la protagonista.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>

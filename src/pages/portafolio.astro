@@ -1,0 +1,187 @@
+---
+/**
+ * Galería de portafolio.
+ * Los proyectos vienen de src/data/proyectos.ts y las categorías de los chips
+ * se derivan del mismo archivo.
+ *
+ * Los chips filtran de verdad (en el original de Stitch eran decorativos) y el
+ * botón "Cargar más" sólo aparece cuando hay más proyectos de los que caben en
+ * la primera vista.
+ */
+import Layout from "../layouts/Layout.astro";
+import { proyectos, categorias } from "../data/proyectos";
+import { whatsappUrl } from "../data/site";
+
+/** Cuántos proyectos se muestran antes de pedir "Cargar más". */
+const porPagina = 6;
+const hayMas = proyectos.length > porPagina;
+---
+
+<Layout
+  titulo="Portafolio"
+  descripcion="Una selección de nuestras intervenciones paisajísticas: jardines mediterráneos, patios minimalistas y renovaciones integrales."
+>
+  <!-- ==================================================== HEADER ======== -->
+  <div class="w-full px-margin-mobile md:px-margin-desktop py-section-gap max-w-7xl mx-auto text-center md:text-left relative">
+    <div
+      class="absolute inset-0 -z-10 bg-cover bg-center opacity-10 pointer-events-none"
+      style="background-image: url('/img/portafolio-fondo.jpg')"
+      aria-hidden="true"
+    >
+    </div>
+
+    <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-6">
+      Nuestra Obra
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto md:mx-0">
+      Explora una selección de nuestras intervenciones paisajísticas. Cada jardín es un lienzo vivo,
+      diseñado para respirar y evolucionar con su entorno.
+    </p>
+
+    <!-- Chips de categoría -->
+    <div
+      id="filtros"
+      class="flex flex-wrap gap-3 mt-12 justify-center md:justify-start"
+      role="group"
+      aria-label="Filtrar proyectos por categoría"
+    >
+      {
+        categorias.map((categoria, i) => (
+          <button
+            type="button"
+            data-filtro={categoria}
+            aria-pressed={i === 0 ? "true" : "false"}
+            class="px-4 py-2 rounded-full font-label-md text-label-md transition-all bg-surface-container text-on-surface-variant hover:bg-surface-variant"
+          >
+            {categoria}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- =================================================== GALERÍA ======== -->
+  <div class="w-full px-margin-mobile md:px-margin-desktop pb-section-gap max-w-7xl mx-auto">
+    <div class="masonry-grid" id="galeria" data-por-pagina={porPagina}>
+      {
+        proyectos.map((proyecto, i) => (
+          <article
+            class:list={[
+              "masonry-item group relative rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-500 bg-surface",
+              i >= porPagina && "hidden",
+            ]}
+            data-categoria={proyecto.categoria}
+          >
+            <div class="overflow-hidden">
+              <img
+                class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                src={proyecto.imagen}
+                alt={proyecto.alt}
+                loading={i < 3 ? "eager" : "lazy"}
+              />
+            </div>
+            <div class="p-6">
+              <h2 class="font-headline-md text-[24px] text-primary mb-2">{proyecto.titulo}</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">{proyecto.descripcion}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p id="sin-resultados" class="hidden text-center font-body-lg text-body-lg text-on-surface-variant py-16">
+      Todavía no hay proyectos en esta categoría.
+    </p>
+
+    <div class="mt-16 text-center">
+      <button
+        id="cargar-mas"
+        type="button"
+        class:list={[
+          "border border-primary text-primary px-8 py-4 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-all duration-300 ease-in-out inline-flex items-center gap-2",
+          !hayMas && "hidden",
+        ]}
+      >
+        Cargar Más Proyectos
+        <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================= CTA ======== -->
+  <section class="bg-surface-container-low py-section-gap">
+    <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
+      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">
+        ¿Inspirado para transformar tu espacio?
+      </h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-10">
+        Conectemos y hablemos sobre cómo podemos dar vida a tu visión del jardín perfecto.
+      </p>
+      <a
+        class="inline-block bg-secondary text-on-secondary px-8 py-4 rounded-full font-label-md text-label-md hover:-translate-y-0.5 hover:shadow-lg shadow-sm transition-all duration-300 ease-in-out"
+        href={whatsappUrl("¡Hola! Vi su portafolio y me gustaría solicitar una consulta.")}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Solicitar Consulta
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Chip activo. Se define aquí (y no con la variante aria-pressed: de
+     Tailwind) para que gane siempre sobre el hover del chip inactivo. */
+  #filtros [aria-pressed="true"] {
+    background-color: var(--color-primary-fixed);
+    color: var(--color-on-primary-fixed);
+  }
+</style>
+
+<script>
+  const POR_PAGINA = Number(document.getElementById("galeria")?.dataset.porPagina ?? 6);
+
+  const galeria = document.getElementById("galeria");
+  const filtros = document.getElementById("filtros");
+  const botonMas = document.getElementById("cargar-mas");
+  const sinResultados = document.getElementById("sin-resultados");
+
+  if (galeria && filtros) {
+    const items = Array.from(galeria.querySelectorAll<HTMLElement>("[data-categoria]"));
+    let categoria = "Todos";
+    let mostrados = POR_PAGINA;
+
+    function pintar() {
+      const coinciden = items.filter(
+        (item) => categoria === "Todos" || item.dataset.categoria === categoria
+      );
+
+      items.forEach((item) => item.classList.add("hidden"));
+      coinciden.slice(0, mostrados).forEach((item) => item.classList.remove("hidden"));
+
+      botonMas?.classList.toggle("hidden", coinciden.length <= mostrados);
+      sinResultados?.classList.toggle("hidden", coinciden.length > 0);
+    }
+
+    filtros.addEventListener("click", (evento) => {
+      const boton = (evento.target as HTMLElement).closest<HTMLElement>("[data-filtro]");
+      if (!boton) return;
+
+      categoria = boton.dataset.filtro ?? "Todos";
+      mostrados = POR_PAGINA;
+
+      filtros
+        .querySelectorAll<HTMLElement>("[data-filtro]")
+        .forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+
+      pintar();
+    });
+
+    botonMas?.addEventListener("click", () => {
+      mostrados += POR_PAGINA;
+      pintar();
+    });
+
+    pintar();
+  }
+</script>

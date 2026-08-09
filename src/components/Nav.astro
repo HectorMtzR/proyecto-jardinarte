@@ -1,0 +1,139 @@
+---
+/**
+ * Barra de navegación. Una sola definición para las 4 páginas.
+ *
+ * El enlace activo se detecta desde la URL actual, así que no hay que
+ * marcarlo a mano en cada página.
+ */
+import { site, whatsappUrl } from "../data/site";
+
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const esActivo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));
+---
+
+<header
+  class="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out"
+>
+  <div
+    class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-unit"
+  >
+    <!-- Logo -->
+    <a
+      class="font-display-lg text-headline-md md:text-display-lg text-primary tracking-tight flex items-center gap-2"
+      href="/"
+    >
+      <span class="material-symbols-outlined icon-filled" aria-hidden="true">eco</span>
+      {site.nombre}
+    </a>
+
+    <!-- Navegación escritorio -->
+    <nav class="hidden md:flex items-center gap-gutter" aria-label="Navegación principal">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={esActivo(item.href) ? "page" : undefined}
+            class:list={[
+              "pb-1 font-body-md text-body-md transition-colors duration-300 ease-in-out",
+              esActivo(item.href)
+                ? "text-primary font-bold border-b-2 border-primary"
+                : "text-on-surface-variant hover:text-primary",
+            ]}
+          >
+            {item.texto}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- WhatsApp -->
+    <a
+      class="hidden md:flex items-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-full hover:shadow-ambient transition-all duration-300"
+      href={whatsappUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+      WhatsApp
+    </a>
+
+    <!-- Botón menú móvil -->
+    <button
+      id="menu-toggle"
+      class="md:hidden text-primary p-2"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+    >
+      <span class="material-symbols-outlined" data-icono-menu aria-hidden="true">menu</span>
+    </button>
+  </div>
+
+  <!-- Menú móvil -->
+  <nav
+    id="menu-movil"
+    class="hidden md:hidden border-t border-outline-variant/40 bg-background/95 backdrop-blur-md px-margin-mobile py-4"
+    aria-label="Navegación móvil"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        site.nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={esActivo(item.href) ? "page" : undefined}
+              class:list={[
+                "block rounded-lg px-3 py-3 font-body-md text-body-md transition-colors",
+                esActivo(item.href)
+                  ? "bg-surface-container text-primary font-bold"
+                  : "text-on-surface-variant hover:bg-surface-container hover:text-primary",
+              ]}
+            >
+              {item.texto}
+            </a>
+          </li>
+        ))
+      }
+      <li class="mt-3">
+        <a
+          class="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-full"
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+          WhatsApp
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("menu-movil");
+  const icono = toggle?.querySelector("[data-icono-menu]");
+
+  function cerrar() {
+    menu?.classList.add("hidden");
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute("aria-label", "Abrir menú");
+    if (icono) icono.textContent = "menu";
+  }
+
+  toggle?.addEventListener("click", () => {
+    const abierto = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(abierto));
+    toggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    if (icono) icono.textContent = abierto ? "close" : "menu";
+  });
+
+  // Cerrar con Escape y al pasar a viewport de escritorio
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrar();
+  });
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches) cerrar();
+  });
+</script>

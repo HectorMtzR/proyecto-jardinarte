@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Servicios - Jardín Arte</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#6f3800",
+                      "surface-container": "#eeeeed",
+                      "surface-container-low": "#f4f3f2",
+                      "surface-variant": "#e3e2e1",
+                      "surface-dim": "#dadad9",
+                      "outline": "#6c7a71",
+                      "on-secondary-container": "#783d01",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#2f3130",
+                      "on-background": "#1a1c1c",
+                      "primary-fixed-dim": "#4edea3",
+                      "secondary-fixed-dim": "#ffb780",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#002117",
+                      "on-primary-fixed-variant": "#005236",
+                      "on-primary-container": "#00422b",
+                      "inverse-on-surface": "#f1f0f0",
+                      "outline-variant": "#bbcabf",
+                      "tertiary-container": "#71af97",
+                      "primary-fixed": "#6ffbbe",
+                      "tertiary-fixed-dim": "#95d3ba",
+                      "surface-tint": "#006c49",
+                      "surface-bright": "#faf9f8",
+                      "surface": "#faf9f8",
+                      "on-tertiary-container": "#004231",
+                      "surface-container-highest": "#e3e2e1",
+                      "on-surface": "#1a1c1c",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#3c4a42",
+                      "on-primary-fixed": "#002113",
+                      "secondary-container": "#ffab69",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#0b513d",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#10b981",
+                      "surface-container-high": "#e9e8e7",
+                      "secondary": "#8e4e14",
+                      "secondary-fixed": "#ffdcc4",
+                      "on-secondary-fixed": "#2f1400",
+                      "inverse-primary": "#4edea3",
+                      "tertiary-fixed": "#b0f0d6",
+                      "background": "#faf9f8",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#2b6954",
+                      "on-primary": "#ffffff",
+                      "primary": "#006c49"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-mobile": "20px",
+                      "section-gap": "120px",
+                      "margin-desktop": "80px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Be Vietnam Pro"
+                      ],
+                      "label-md": [
+                              "Be Vietnam Pro"
+                      ],
+                      "body-lg": [
+                              "Be Vietnam Pro"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "56px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .service-card-shadow {
+            box-shadow: 0 20px 40px -10px rgba(0, 108, 73, 0.08);
+        }
+        .tonal-layer-1 {
+            background: linear-gradient(180deg, #faf9f8 0%, #f4f3f2 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-[1440px] mx-auto">
+<a class="font-display-lg text-[32px] md:text-display-lg text-primary dark:text-primary-fixed tracking-tight" href="#">Jardín Arte</a>
+<nav class="hidden md:flex gap-8 items-center font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out" href="#">Inicio</a>
+<a class="text-primary font-bold border-b-2 border-primary transition-colors duration-300 ease-in-out" href="#">Servicios</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out" href="#">Portafolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 ease-in-out" href="#">Contacto</a>
+</nav>
+<button class="hidden md:flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-label-md hover:-translate-y-0.5 transition-transform duration-300 shadow-md shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="forum" style="font-variation-settings: 'FILL' 1;">forum</span>
+                WhatsApp
+            </button>
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="tonal-layer-1 pt-24 pb-32 px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+<div class="max-w-[1440px] mx-auto relative z-10 text-center">
+<h1 class="font-headline-lg-mobile md:font-display-lg text-headline-lg-mobile md:text-display-lg text-on-background mb-6">Cultivando Bienestar</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">Nuestros servicios están diseñados para transformar espacios exteriores en refugios emocionales. Desde la concepción de la idea hasta el cuidado constante, aportamos vida y luz a cada rincón.</p>
+</div>
+<!-- Decorative soft blobs -->
+<div class="absolute top-0 left-0 w-[500px] h-[500px] bg-tertiary-container/10 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary-container/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3"></div>
+</section>
+<!-- Services Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright relative -mt-16 z-20 rounded-t-[40px] shadow-[0_-20px_40px_-15px_rgba(0,108,73,0.05)]">
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter lg:gap-[40px]">
+<!-- Service 1: Diseño -->
+<article class="bg-surface-container-lowest rounded-[24px] overflow-hidden service-card-shadow transition-transform duration-500 hover:-translate-y-2 group flex flex-col h-full">
+<div class="relative h-64 overflow-hidden rounded-t-[24px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A beautifully designed modern residential garden bathed in soft, warm morning sunlight. Lush green ferns, minimal concrete pathways, and a serene water feature create an emotional, vital, and luminous atmosphere. Organic minimalism style, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7VVc8NMGLpQgKWdTuZVtNexHmapUwEqh9PMAA4XOPbFwKUnDHRH2ocDwilkB45Sfe8QQ4I3Oi538zK2hfIUOpOb-udSR_yqwpX_5Q808gYGfAHofAo4gZknin8UAGLJ9roQOx4W7W2H2SQonsPr2hhaUpVi8HpkNHfqjxwSzwfOoMYs-v3f3ecraT6zblA-Sn5wuIuXnAbJQHWjcTLg31EIKcXrLg-c1CoNbnGt5o2UPEmTi4BAO8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm text-primary">
+<span class="material-symbols-outlined" data-icon="architecture" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Diseño</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">Planificación espacial personalizada. No creamos simples jardines, diseñamos paisajes emocionales que resuenan con tu estilo de vida. Cada planta y sendero se elige para aportar armonía y serenidad a tu entorno diario.</p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md text-label-md hover:text-tertiary transition-colors group-hover:translate-x-1 duration-300 w-fit" href="#">
+                            Descubrir más
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Service 2: Instalación -->
+<article class="bg-surface-container-lowest rounded-[24px] overflow-hidden service-card-shadow transition-transform duration-500 hover:-translate-y-2 group flex flex-col h-full">
+<div class="relative h-64 overflow-hidden rounded-t-[24px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Professional landscape gardeners carefully planting mature trees and vibrant shrubs in a newly terraced outdoor space. Golden hour lighting highlights the rich soil and green leaves. Emphasizes professional execution and tactile modernism. High quality, vivid colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnaU3UKw4ZViY2EHVsO8eCqzReUHmnIgUvdaXvdTQzsCajnxE_-8mIh4su-PhuulnIeZyfI7FG2o5la3gyohidbSr2cljmfyOkdTGI2JloDo1PRf6WCacf5CynJl1BpA1OZlPQEDj5udK93A140Tn8OBD5K29CuPvGFrI5fIZzBxCQpBEGTCKkYbVnesFR1uq3usxtWvFmdRug1_zB1hMlUr2QwSw0kPmAnYnhxbqBoR_bjuv_tL0k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm text-primary">
+<span class="material-symbols-outlined" data-icon="yard" style="font-variation-settings: 'FILL' 1;">yard</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Instalación</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">Ejecución profesional impecable. Transformamos los planos en realidad con precisión técnica y un profundo respeto por la naturaleza. Nuestro equipo experto asegura que cada elemento se establezca con las mejores prácticas agronómicas.</p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md text-label-md hover:text-tertiary transition-colors group-hover:translate-x-1 duration-300 w-fit" href="#">
+                            Ver proceso
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Service 3: Mantenimiento -->
+<article class="bg-surface-container-lowest rounded-[24px] overflow-hidden service-card-shadow transition-transform duration-500 hover:-translate-y-2 group flex flex-col h-full">
+<div class="relative h-64 overflow-hidden rounded-t-[24px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close up of a pair of hands gently pruning a vibrant, healthy green plant in a bright, sunlit garden setting. The background is a soft, airy blur of more greenery. Conveys keeping beauty alive, warmth, and organic vitality. Soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbJWHp4QGEHaknfw15RYddE5wQkrjW0r9PYCeQmHOF39NLgIx-wxq7vHj_6UtmvCiR7CBZ6RQ5XgcpUfGnSYzcGX4D0zGVMFjk4iFVh-TTZe_zVl2O-6_21uAuUbW2gTHMVnhth8YxAXYMb31NORQjf8oxAXjd984TvRAtm8VFFNtNXHK9LezQ0aaytl8-PcAcYEBulbDr9QCUZyHoIb8sYvjzC3Sn6E9YKkNAqfy4lGm52_GruaGZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm text-primary">
+<span class="material-symbols-outlined" data-icon="eco" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Mantenimiento y Limpieza</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow mb-6">Manteniendo la belleza viva. Un jardín es un organismo vivo que requiere cuidado constante. Ofrecemos programas de mantenimiento personalizados para asegurar que tu espacio exterior siga floreciendo y evolucionando maravillosamente temporada tras temporada.</p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md text-label-md hover:text-tertiary transition-colors group-hover:translate-x-1 duration-300 w-fit" href="#">
+                            Planes de cuidado
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-6">¿Listo para revitalizar tu espacio?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Agenda una consulta inicial y comencemos a diseñar el jardín de tus sueños.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-lg shadow-primary/20 hover:-translate-y-0.5 duration-300">
+                        Solicitar Consulta
+                    </button>
+<button class="bg-secondary text-on-secondary px-8 py-4 rounded-full font-label-md text-label-md hover:bg-secondary/90 transition-colors shadow-lg shadow-secondary/20 hover:-translate-y-0.5 duration-300">
+                        Ver Galería
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-highest opacity-80 hover:opacity-100 transition-opacity duration-300 ease-in-out">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap w-full max-w-[1440px] mx-auto">
+<div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">Jardín Arte</span>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Jardín Arte. El jardín es un reflejo vibrante del alma y el estilo de vida.</p>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col md:flex-row justify-end gap-8 md:gap-16 font-body-md text-body-md">
+<nav class="flex flex-col gap-3">
+<a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Inicio</a>
+<a class="text-primary font-bold hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Servicios</a>
+</nav>
+<nav class="flex flex-col gap-3">
+<a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Portafolio</a>
+<a class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Contacto</a>
+</nav>
+</div>
+</div>
+</footer>
+</body></html>

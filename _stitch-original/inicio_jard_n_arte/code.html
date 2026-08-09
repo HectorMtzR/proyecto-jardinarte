@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jardín Arte - Diseño de Jardines</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#6f3800",
+                    "surface-container": "#eeeeed",
+                    "surface-container-low": "#f4f3f2",
+                    "surface-variant": "#e3e2e1",
+                    "surface-dim": "#dadad9",
+                    "outline": "#6c7a71",
+                    "on-secondary-container": "#783d01",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2f3130",
+                    "on-background": "#1a1c1c",
+                    "primary-fixed-dim": "#4edea3",
+                    "secondary-fixed-dim": "#ffb780",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#002117",
+                    "on-primary-fixed-variant": "#005236",
+                    "on-primary-container": "#00422b",
+                    "inverse-on-surface": "#f1f0f0",
+                    "outline-variant": "#bbcabf",
+                    "tertiary-container": "#71af97",
+                    "primary-fixed": "#6ffbbe",
+                    "tertiary-fixed-dim": "#95d3ba",
+                    "surface-tint": "#006c49",
+                    "surface-bright": "#faf9f8",
+                    "surface": "#faf9f8",
+                    "on-tertiary-container": "#004231",
+                    "surface-container-highest": "#e3e2e1",
+                    "on-surface": "#1a1c1c",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#3c4a42",
+                    "on-primary-fixed": "#002113",
+                    "secondary-container": "#ffab69",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#0b513d",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#10b981",
+                    "surface-container-high": "#e9e8e7",
+                    "secondary": "#8e4e14",
+                    "secondary-fixed": "#ffdcc4",
+                    "on-secondary-fixed": "#2f1400",
+                    "inverse-primary": "#4edea3",
+                    "tertiary-fixed": "#b0f0d6",
+                    "background": "#faf9f8",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#2b6954",
+                    "on-primary": "#ffffff",
+                    "primary": "#006c49"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "section-gap": "120px",
+                    "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "label-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-md": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            },
+            "boxShadow": {
+                "ambient": "0 20px 40px -10px rgba(0, 108, 73, 0.08)"
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit max-w-7xl mx-auto">
+<!-- Brand Logo -->
+<a class="font-display-lg text-headline-md md:text-display-lg text-primary tracking-tight flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+                Jardín Arte
+            </a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 duration-300 ease-in-out font-body-md text-body-md hover:text-primary transition-colors" href="#">Inicio</a>
+<a class="text-on-surface-variant pb-1 duration-300 ease-in-out font-body-md text-body-md hover:text-primary transition-colors" href="#">Servicios</a>
+<a class="text-on-surface-variant pb-1 duration-300 ease-in-out font-body-md text-body-md hover:text-primary transition-colors" href="#">Portafolio</a>
+<a class="text-on-surface-variant pb-1 duration-300 ease-in-out font-body-md text-body-md hover:text-primary transition-colors" href="#">Contacto</a>
+</nav>
+<!-- Trailing Action -->
+<a class="hidden md:flex items-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-full hover:shadow-ambient transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+                WhatsApp
+            </a>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center justify-center pt-24 pb-section-gap px-margin-mobile md:px-margin-desktop overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A breathtaking, hyper-realistic photograph of a meticulously designed modern minimalist garden bathed in soft, warm morning sunlight. The scene features lush, vibrant green ferns and sculptural plants contrasting against smooth, pale sandstone pathways. A shallow, reflective water feature adds tranquility. The aesthetic is organic, luminous, and emotionally resonant, capturing the essence of a living, breathing sanctuary connected to nature." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBU0DNokYwXq_86-4vZisIu92rJDvdWD_9h-6dKsTUlMPbtj0I1NVnilzouw8Nqey7KnpyemxTDbxrXMBUGNhPF4WKiZx_ci08sLOp_NDBkdwaWh4Txrl3SemJL-Fj5v3RVC7zeZVfMEERwSA3jl1jtj1_gJvOoY_-4Iap__xExeS-PlukWUg-mQeoyDI27vjSgR9WE9cHKjDI_DLIg5OnMU8kaSANYWNFe667ATCJ-V2ZOqzzEGDn2')"></div>
+<!-- Soft gradient overlay for text readability while maintaining luminosity -->
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent"></div>
+</div>
+<!-- Hero Content -->
+<div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-8 mt-16">
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-background">
+                    Tu jardín es el reflejo de tu alma
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Creamos espacios que comunican emociones y transforman tu hogar en un estilo de vida vibrante y natural.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4">
+<a class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-full flex items-center justify-center gap-2 hover:-translate-y-1 hover:shadow-ambient transition-all duration-300" href="#">
+                        Contáctanos ahora
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</a>
+<a class="bg-transparent border border-outline text-on-surface font-label-md text-label-md px-8 py-4 rounded-full flex items-center justify-center hover:bg-surface-variant transition-all duration-300" href="#">
+                        Explorar Portafolio
+                    </a>
+</div>
+</div>
+</section>
+<!-- Intro/Bento Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16 max-w-3xl">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">La naturaleza como lienzo</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Diseñamos con tactilidad moderna y minimalismo orgánico, priorizando el bienestar y la conexión con el entorno natural.</p>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[300px]">
+<!-- Large Feature Card -->
+<div class="md:col-span-8 row-span-2 relative rounded-xl overflow-hidden shadow-ambient group">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up, highly textured photograph of a modern landscape design element featuring smooth terracotta planters filled with cascading, vibrant green trailing plants. The background is a softly blurred, sunlit patio with pale stone flooring. The lighting highlights the tactile qualities of the leaves and clay, emphasizing an organic, warm, and inviting aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKVnkl18QtaKaVKt1mZ52AssdKlGosWxKbttJwIehXuAK1ZGRxQax0MnhuwhI_47QqR05Q34u4CMsTYJcikY_8Kg6oZkHVrSTW-TZo4qJAE8WNTNhf_llA6VH9tBFNh5AcltlC1oNarUcqomIrGQsXidjW9OEYMXPO0-6legt8DPcg0ma2YZzjrVUmKFJa_fiuQDt9oIf0ZdedT8QM00r28wM8wg8291XzFCkvpHGMGZj-JiFVLnJT"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 text-on-primary">
+<span class="inline-block bg-tertiary-container/30 backdrop-blur-sm text-on-tertiary-container font-label-md text-label-md px-3 py-1 rounded-full mb-4">Diseño Sensorial</span>
+<h3 class="font-headline-md text-headline-md mb-2">Espacios que respiran</h3>
+<p class="font-body-md text-body-md text-surface-container-low max-w-md">Seleccionamos cada especie vegetal no solo por su estética, sino por su aroma, textura y movimiento con el viento.</p>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="md:col-span-4 row-span-1 bg-surface-container rounded-xl p-8 flex flex-col justify-between shadow-ambient hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary mb-4" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<div>
+<h4 class="font-headline-md text-[22px] text-on-surface mb-2">Armonía Hídrica</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Sistemas sostenibles que respetan el ciclo natural del agua.</p>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="md:col-span-4 row-span-1 bg-secondary-fixed text-on-secondary-fixed rounded-xl p-8 flex flex-col justify-between shadow-ambient">
+<span class="material-symbols-outlined text-4xl text-secondary mb-4">spa</span>
+<div>
+<h4 class="font-headline-md text-[22px] mb-2">Minimalismo Orgánico</h4>
+<p class="font-body-md text-body-md opacity-90">Líneas limpias que dejan que la biodiversidad sea la protagonista.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container w-full px-margin-mobile md:px-margin-desktop py-section-gap mt-auto">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Brand & Copyright -->
+<div class="flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+                    Jardín Arte
+                </span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
+                    © 2024 Jardín Arte. El jardín es un reflejo vibrante del alma y el estilo de vida.
+                </p>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-3">
+<a class="font-body-md text-body-md text-primary font-bold hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Inicio</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Servicios</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Portafolio</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-80 hover:opacity-100" href="#">Contacto</a>
+</div>
+<!-- CTA/Contact in Footer -->
+<div class="flex flex-col items-start gap-4">
+<p class="font-label-md text-label-md text-on-surface">¿Listo para transformar tu espacio?</p>
+<a class="bg-secondary text-on-secondary font-label-md text-label-md px-6 py-3 rounded-full hover:shadow-ambient transition-all duration-300" href="#">
+                    Hablemos de tu jardín
+                </a>
+</div>
+</div>
+</footer>
+</body></html>

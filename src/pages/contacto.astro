@@ -1,0 +1,256 @@
+---
+/**
+ * Página de contacto: cotizador de pasto + formulario de diseño de jardín.
+ *
+ * El precio por m² y la regla del abono se leen de site.ts (site.cotizador),
+ * así que cambiar precios NO requiere tocar esta página ni el script.
+ *
+ * El formulario no tiene backend: al enviarlo abre WhatsApp con los datos ya
+ * escritos en el mensaje. Es la opción que funciona en un sitio estático.
+ * Si más adelante quieres recibirlo por correo, ver README → "Formularios".
+ */
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+
+const { costoPorM2, abono, nota } = site.cotizador;
+---
+
+<Layout
+  titulo="Contacto y Cotización"
+  descripcion="Calcula tu inversión en áreas verdes o agenda una visita técnica para un diseño de paisaje personalizado."
+>
+  <div class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-section-gap relative">
+    <!-- Textura de fondo -->
+    <div
+      class="absolute inset-0 z-[-1] opacity-20 pointer-events-none bg-cover bg-center"
+      style="background-image: url('/img/contacto-fondo-pasto.jpg')"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="text-center mb-16">
+      <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-4">
+        Comienza tu Proyecto
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        Calcula tu inversión en áreas verdes o agenda una visita técnica para un diseño de paisaje
+        personalizado.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+      <!-- ============================================== COTIZADOR ======= -->
+      <section
+        class="glass-panel rounded-xl p-8 shadow-[0_8px_30px_rgb(0,108,73,0.04)] h-full flex flex-col"
+        data-costo-m2={costoPorM2}
+        data-abono-bultos={abono.bultos}
+        data-abono-metros={abono.porMetros}
+        id="cotizador"
+      >
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">grass</span>
+          </div>
+          <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">
+            Cotizador de Pasto
+          </h2>
+        </div>
+
+        <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+          Estima rápidamente la inversión para la instalación de pasto en tu espacio. Ingresa los
+          metros cuadrados a cubrir.
+        </p>
+
+        <div class="space-y-6">
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="m2-input">
+              Área a cubrir (m²)
+            </label>
+            <div class="relative">
+              <input
+                class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-4 pr-12 font-body-lg text-body-lg text-on-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                id="m2-input"
+                name="m2"
+                type="number"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="Ej. 50"
+              />
+              <span
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-md pointer-events-none"
+              >
+                m²
+              </span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low rounded-lg p-6 border border-surface-variant">
+            <div class="flex justify-between items-center gap-4 mb-2">
+              <span class="font-body-md text-body-md text-on-surface-variant">Costo Estimado</span>
+              <span class="font-headline-md text-headline-md text-primary" id="total-cost" aria-live="polite">
+                $0
+              </span>
+            </div>
+            <p class="font-label-md text-label-md text-outline mb-4">
+              Basado en ${costoPorM2} {site.cotizador.moneda} por m²
+            </p>
+
+            <div class="h-px w-full bg-surface-variant mb-4"></div>
+
+            <div class="flex gap-3 text-on-surface-variant">
+              <span class="material-symbols-outlined icon-filled text-secondary mt-0.5 shrink-0" aria-hidden="true">
+                info
+              </span>
+              <div>
+                <p class="font-body-md text-body-md font-semibold text-on-background mb-1" id="abono-info">
+                  Requiere: 0 bultos de abono
+                </p>
+                <p class="font-label-md text-label-md">
+                  Por cada {abono.porMetros} m² se requieren {abono.bultos} bultos (cobro adicional).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="font-label-md text-label-md text-outline italic">* {nota}</p>
+        </div>
+      </section>
+
+      <!-- ========================================== DISEÑO / FORM ======= -->
+      <section
+        class="glass-panel rounded-xl p-8 shadow-[0_8px_30px_rgb(0,108,73,0.04)] h-full flex flex-col"
+      >
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary shrink-0">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">nature_people</span>
+          </div>
+          <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">
+            Diseño de Jardín
+          </h2>
+        </div>
+
+        <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+          Para proyectos de paisajismo, el costo se define tras una visita técnica personalizada
+          donde evaluamos el espacio y tus necesidades.
+        </p>
+
+        <form
+          class="space-y-6 flex-grow flex flex-col"
+          id="form-diseno"
+          data-whatsapp={site.whatsapp.numero}
+        >
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="nombre">
+              Nombre completo
+            </label>
+            <input
+              class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+              id="nombre"
+              name="nombre"
+              type="text"
+              autocomplete="name"
+              placeholder="Tu nombre"
+              required
+            />
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="telefono">
+              Teléfono
+            </label>
+            <input
+              class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+              placeholder="Tu número"
+              required
+            />
+          </div>
+
+          <div class="flex-grow">
+            <label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="detalles">
+              Detalles del proyecto
+            </label>
+            <textarea
+              class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-background focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
+              id="detalles"
+              name="detalles"
+              rows="3"
+              placeholder="Cuéntanos brevemente sobre tu idea..."></textarea>
+          </div>
+
+          <button
+            class="w-full bg-secondary text-on-secondary font-label-md text-label-md px-6 py-4 rounded-lg hover:bg-on-secondary-container hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 mt-auto"
+            type="submit"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+            Agendar visita por WhatsApp
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // ------------------------------------------------------------ COTIZADOR
+  const cotizador = document.getElementById("cotizador");
+  const entradaM2 = document.getElementById("m2-input") as HTMLInputElement | null;
+  const salidaCosto = document.getElementById("total-cost");
+  const salidaAbono = document.getElementById("abono-info");
+
+  if (cotizador && entradaM2 && salidaCosto && salidaAbono) {
+    const costoPorM2 = Number(cotizador.dataset.costoM2);
+    const bultos = Number(cotizador.dataset.abonoBultos);
+    const porMetros = Number(cotizador.dataset.abonoMetros);
+
+    const pesos = new Intl.NumberFormat("es-MX", {
+      style: "currency",
+      currency: "MXN",
+      maximumFractionDigits: 0,
+    });
+
+    function calcular() {
+      const m2 = Math.max(0, Number.parseFloat(entradaM2!.value) || 0);
+
+      salidaCosto!.textContent = pesos.format(m2 * costoPorM2);
+      const bultosNecesarios = Math.ceil((m2 / porMetros) * bultos);
+      salidaAbono!.textContent = `Requiere: ${bultosNecesarios.toLocaleString("es-MX")} ${
+        bultosNecesarios === 1 ? "bulto" : "bultos"
+      } de abono`;
+    }
+
+    entradaM2.addEventListener("input", calcular);
+    calcular(); // por si el navegador restauró un valor previo
+  }
+
+  // ------------------------------------------------- FORMULARIO → WHATSAPP
+  const formulario = document.getElementById("form-diseno") as HTMLFormElement | null;
+
+  formulario?.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const datos = new FormData(formulario);
+    const nombre = String(datos.get("nombre") ?? "").trim();
+    const telefono = String(datos.get("telefono") ?? "").trim();
+    const detalles = String(datos.get("detalles") ?? "").trim();
+
+    const lineas = [
+      "Hola, quiero agendar una visita técnica para diseño de jardín.",
+      "",
+      `Nombre: ${nombre}`,
+      `Teléfono: ${telefono}`,
+    ];
+    if (detalles) lineas.push(`Detalles: ${detalles}`);
+
+    const numero = formulario.dataset.whatsapp;
+    window.open(
+      `https://wa.me/${numero}?text=${encodeURIComponent(lineas.join("\n"))}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
+</script>

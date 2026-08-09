@@ -1,0 +1,70 @@
+---
+/**
+ * Layout base de todas las páginas.
+ *
+ * Contiene el <head> (metadatos, fuentes) más el Nav y el Footer, así que
+ * las páginas sólo escriben su contenido propio.
+ *
+ * Uso:
+ *   ---
+ *   import Layout from "../layouts/Layout.astro";
+ *   ---
+ *   <Layout titulo="Servicios" descripcion="...">
+ *     ...contenido...
+ *   </Layout>
+ */
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { site, iconos } from "../data/site";
+
+interface Props {
+  /** Aparece en la pestaña del navegador y en resultados de búsqueda. */
+  titulo?: string;
+  /** Meta description. Si se omite se usa la del sitio. */
+  descripcion?: string;
+}
+
+const { titulo, descripcion = site.descripcion } = Astro.props;
+
+const tituloPagina = titulo ? `${titulo} · ${site.nombre}` : `${site.nombre} — Diseño de Jardines`;
+
+// Se pide sólo el subconjunto de iconos que usa el sitio (ver site.ts)
+const urlIconos = `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=${[...iconos].join(",")}&display=block`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{tituloPagina}</title>
+    <meta name="description" content={descripcion} />
+
+    <!-- Open Graph: cómo se ve el sitio al compartirlo en WhatsApp/Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tituloPagina} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href={urlIconos} />
+  </head>
+
+  <body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+    <Nav />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
