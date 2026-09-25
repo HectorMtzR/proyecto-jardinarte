@@ -6,6 +6,7 @@
  * Los iconos de redes sólo aparecen si la URL está puesta en site.redes.
  */
 import { site, whatsappUrl } from "../data/site";
+import Logo from "./Logo.astro";
 
 const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
 const esActivo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));
@@ -17,10 +18,16 @@ const esActivo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWit
   >
     <!-- Marca -->
     <div class="flex flex-col gap-4">
-      <a class="font-headline-md text-headline-md text-primary flex items-center gap-2 w-fit" href="/">
-        <span class="material-symbols-outlined icon-filled" aria-hidden="true">eco</span>
-        {site.nombre}
+      <a href="/" aria-label={`${site.nombre} — ir al inicio`} class="w-fit">
+        <Logo variante="marca" class="h-24 w-auto" decorativo />
       </a>
+
+      <!-- El tagline del logo, como texto real: nítido a cualquier tamaño.
+           Jost en bold y con tracking imita la Futura Bold del logotipo. -->
+      <p class="font-label-md text-label-md font-bold uppercase tracking-[0.08em] text-on-surface">
+        {site.tagline}
+      </p>
+
       <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
         © {site.anio} {site.nombre}. {site.lema}
       </p>

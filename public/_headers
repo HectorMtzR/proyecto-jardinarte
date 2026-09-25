@@ -1,0 +1,31 @@
+# Cabeceras HTTP que aplica Cloudflare al servir los archivos estáticos.
+# Este archivo se copia tal cual a dist/ y Cloudflare lo lee de ahí; no se
+# publica como una URL del sitio.
+# Sintaxis: una ruta, y debajo las cabeceras indentadas.
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+
+# --- Seguridad: aplica a todo el sitio ------------------------------------
+/*
+  # Impide que el navegador adivine el tipo de archivo (evita que un .jpg
+  # manipulado se ejecute como script).
+  X-Content-Type-Options: nosniff
+  # Nadie puede meter el sitio dentro de un <iframe> (clickjacking).
+  X-Frame-Options: DENY
+  # Al salir a otro sitio sólo se manda el dominio, no la URL completa.
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Se desactivan APIs del navegador que el sitio no usa.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# --- Caché: CSS y JS que genera Astro -------------------------------------
+# Llevan un hash en el nombre (style.a1b2c3.css). Si el contenido cambia,
+# cambia el nombre, así que se pueden cachear para siempre sin riesgo.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# --- Caché: imágenes y logos ----------------------------------------------
+# NO llevan hash: si se reemplaza una foto, el nombre es el mismo. Un día de
+# caché es el punto medio entre velocidad y poder actualizar fotos sin drama.
+/img/*
+  Cache-Control: public, max-age=86400
+/*.png
+  Cache-Control: public, max-age=86400

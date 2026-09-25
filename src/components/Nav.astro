@@ -6,6 +6,7 @@
  * marcarlo a mano en cada página.
  */
 import { site, whatsappUrl } from "../data/site";
+import Logo from "./Logo.astro";
 
 const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
 const esActivo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href));
@@ -17,13 +18,10 @@ const esActivo = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWit
   <div
     class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-unit"
   >
-    <!-- Logo -->
-    <a
-      class="font-display-lg text-headline-md md:text-display-lg text-primary tracking-tight flex items-center gap-2"
-      href="/"
-    >
-      <span class="material-symbols-outlined icon-filled" aria-hidden="true">eco</span>
-      {site.nombre}
+    <!-- Logo. El bloque verde ya contiene el nombre, así que no se repite en texto;
+         el nombre accesible lo aporta el aria-label del enlace. -->
+    <a href="/" aria-label={`${site.nombre} — ir al inicio`} class="shrink-0 flex items-center">
+      <Logo variante="marca" class="h-12 md:h-16 w-auto" decorativo />
     </a>
 
     <!-- Navegación escritorio -->

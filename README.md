@@ -26,6 +26,8 @@ actualiza solo.
 | `npm run build` | Genera el sitio final en `dist/` |
 | `npm run preview` | Sirve `dist/` tal como quedará en producción |
 | `npm run check` | Revisa errores de tipos y plantillas |
+| `npm run preview:cf` | Sirve `dist/` con Cloudflare, igual que en producción |
+| `npm run deploy` | Build + publica en Cloudflare a mano |
 
 ---
 
@@ -51,9 +53,12 @@ src/
    ├─ index.astro         → /
    ├─ servicios.astro     → /servicios
    ├─ portafolio.astro    → /portafolio
-   └─ contacto.astro      → /contacto
+   ├─ contacto.astro      → /contacto
+   └─ 404.astro           → cualquier URL que no exista
 
 public/img/               ← imágenes (se sirven tal cual desde /img/...)
+public/_headers           ← cabeceras de seguridad y caché (Cloudflare)
+wrangler.jsonc            ← despliegue en Cloudflare Workers
 DESIGN.md                 ← sistema de diseño: la intención detrás de cada decisión
 ```
 
@@ -113,11 +118,59 @@ Están marcados con `⚠️` en `src/data/site.ts`:
 - [ ] **URLs de Facebook e Instagram**.
 - [ ] **Fotos reales.** Las 12 imágenes en `public/img/` son las que generó
       Stitch con IA: sirven de placeholder, pero no son jardines del cliente.
-- [ ] **Confirmar la paleta.** `DESIGN.md` describe la marca con unos hex
-      (primary `#10B981`) y Stitch implementó otros (`#006c49`). El sitio usa los
-      de Stitch, que son los de los screenshots. Ver el comentario en
-      `src/styles/global.css`.
+- [ ] **Decidir la paleta — es el pendiente más importante.** El logo oficial usa
+      un verde-lima brillante (`#81be41`) pero el sitio está pintado con un verde
+      bosque oscuro (`#006c49`) que no es el de la marca. El cliente pidió
+      explícitamente una gama de verdes "vistosa y llamativa, no apagada".
+      Ver `DESIGN.md` → Colors.
+- [ ] **Dominio final.** Se configura con la variable `SITE_URL` en el panel de
+      Cloudflare, sin tocar código (ver "Publicar"). Mientras no esté puesta, el
+      sitio asume `jardinarte.mx` y la miniatura al compartir por WhatsApp no
+      cargará.
+- [ ] **Logo en vectorial (SVG o AI/EPS).** El PNG actual (491×520) funciona,
+      pero un SVG se vería nítido a cualquier tamaño y pesaría ~10× menos.
 - [ ] **Textos legales** si aplican (aviso de privacidad).
+
+---
+
+## Logo
+
+El archivo oficial es `public/logo-jardin-arte.png` (491×520, con transparencia).
+Es casi cuadrado y trae el tagline en negro en el 5% inferior, lo que obliga a
+usar variantes distintas según el tamaño:
+
+| Archivo | Qué es | Dónde se usa |
+|---|---|---|
+| `logo-jardin-arte.png` | Original intacto, con tagline | Tamaños grandes (≥200 px) |
+| `logo-marca.png` | Sólo el bloque verde, sin tagline | Nav y footer |
+| `favicon.png` | 32×32 | Pestaña del navegador |
+| `apple-touch-icon.png` | 180×180 | Icono al guardar en iOS |
+| `og-image.png` | 1200×630 | Miniatura al compartir el enlace |
+
+**Por qué el nav no usa el logo completo:** a 64 px de alto, el tagline del PNG
+mediría ~6 px, ilegible. En el footer se resuelve distinto: se muestra el bloque
+verde y el tagline va como **texto real** en Jost bold con `tracking`, que se lee
+nítido a cualquier tamaño. El texto sale de `site.tagline`.
+
+Todo se usa a través de `src/components/Logo.astro`:
+
+```astro
+<Logo variante="marca" class="h-16 w-auto" decorativo />
+```
+
+**Si llega el logo en SVG** (recomendado), reemplaza el `<img>` de `Logo.astro`
+por el SVG inline y ya: nav, footer, y cualquier otro lugar quedan actualizados.
+
+**Si cambia el PNG oficial**, reemplaza `public/logo-jardin-arte.png` y regenera
+las variantes:
+
+```bash
+pip install pillow
+python scripts/generar-variantes-logo.py
+```
+
+Si el logo nuevo tiene otras proporciones, ajusta `FIN_BLOQUE_VERDE` dentro del
+script (es la última fila que todavía es verde, antes del tagline negro).
 
 ---
 
@@ -136,14 +189,82 @@ endpoint y se quita el handler de `submit` en `src/pages/contacto.astro`.
 
 ## Publicar
 
-`npm run build` deja el sitio listo en `dist/` — son archivos estáticos, se
-pueden subir a cualquier hosting.
+El sitio se despliega en **Cloudflare Workers** desde el repositorio de GitHub:
+cada `git push` a `main` reconstruye y publica el sitio solo.
 
-Lo más simple es conectar el repositorio a [Netlify](https://netlify.com) o
-[Vercel](https://vercel.com) (plan gratis suficiente para este sitio). Detectan
-Astro solo; la configuración es `build: npm run build`, `publish: dist`.
+Es un sitio 100% estático, así que no hay código de servidor: Cloudflare sólo
+sirve los archivos de `dist/` desde su red. La configuración vive en
+`wrangler.jsonc`.
 
-También sirve arrastrar la carpeta `dist/` a Netlify Drop, sin repositorio.
+### Conectar el repositorio (una sola vez)
+
+1. Sube el repositorio a GitHub.
+2. En el [panel de Cloudflare](https://dash.cloudflare.com) →
+   **Compute (Workers)** → **Create** → pestaña **Import a repository**.
+3. Autoriza GitHub y elige este repositorio.
+4. Configura el build:
+
+   | Campo | Valor |
+   |---|---|
+   | **Worker name** | `jardin-arte` — debe ser idéntico al `name` de `wrangler.jsonc` |
+   | **Build command** | `npm run build` |
+   | **Deploy command** | `npx wrangler deploy` |
+   | **Root directory** | *(vacío)* |
+   | **Branch** | `main` |
+
+5. En **Settings → Build → Variables and Secrets**, agrega la variable
+   `SITE_URL` con la URL real del sitio (ver abajo).
+6. **Create and deploy.**
+
+A partir de ahí, cada push a `main` publica. Los pushes a otras ramas generan
+una *preview* con URL propia, sin tocar producción.
+
+### La variable `SITE_URL`
+
+`astro.config.mjs` lee `SITE_URL` para armar las URLs absolutas del `og:image`
+(la miniatura que se ve al compartir el enlace por WhatsApp o Facebook). Si no
+está definida, usa `https://jardinarte.mx`, que hoy **no existe**.
+
+Mientras no haya dominio propio, ponla con la URL que Cloudflare asigna:
+
+```
+SITE_URL = https://jardin-arte.<tu-subdominio>.workers.dev
+```
+
+Cuando el cliente compre el dominio, se cambia esa variable (y se conecta el
+dominio en **Settings → Domains & Routes → Add custom domain**). No hay que
+tocar código.
+
+### Desplegar a mano
+
+Sirve para probar sin pasar por GitHub:
+
+```bash
+npx wrangler login    # sólo la primera vez
+npm run deploy        # build + publicar
+```
+
+Y para ver el sitio exactamente como lo servirá Cloudflare (con las cabeceras
+de `public/_headers` y la página 404 real):
+
+```bash
+npm run preview:cf
+```
+
+### Archivos que intervienen
+
+| Archivo | Para qué |
+|---|---|
+| `wrangler.jsonc` | Nombre del Worker, carpeta de assets, manejo de 404 |
+| `public/_headers` | Cabeceras de seguridad y caché (se copia a `dist/`) |
+| `.node-version` | Versión de Node que usa el build de Cloudflare |
+| `src/pages/404.astro` | La página que se ve en una URL inexistente |
+
+### Otros hostings
+
+El `dist/` son archivos estáticos: también funciona en
+[Netlify](https://netlify.com) o [Vercel](https://vercel.com) con
+`build: npm run build`, `publish: dist`. Nada de lo anterior estorba.
 
 ---
 

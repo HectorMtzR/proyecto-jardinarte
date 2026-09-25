@@ -8,6 +8,9 @@
 
 export const site = {
   nombre: "Jardín Arte",
+  /** El tagline del logotipo. En el pie de página se dibuja como texto real
+   *  (en Jost, el equivalente de la Futura del logo) y no como imagen. */
+  tagline: "Diseño, Instalación & Mantenimiento",
   lema: "El jardín es un reflejo vibrante del alma y el estilo de vida.",
   descripcion:
     "Diseño, instalación y mantenimiento de jardines. Creamos espacios que comunican emociones y transforman tu hogar en un estilo de vida vibrante y natural.",

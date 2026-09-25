@@ -1,0 +1,39 @@
+/**
+ * Configuración de Cloudflare Workers.
+ *
+ * El sitio es 100% estático: no hay código de servidor, sólo los archivos que
+ * `npm run build` deja en `dist/`. Por eso no existe un `main` — Cloudflare
+ * sirve los assets directamente desde su red, sin ejecutar un Worker.
+ *
+ * El despliegue lo hace Workers Builds desde GitHub (ver README → "Publicar").
+ * Para subir a mano: `npm run deploy`.
+ */
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // ⚠️ Debe coincidir EXACTAMENTE con el nombre del Worker en el panel de
+  // Cloudflare, o el despliegue automático crea un Worker distinto.
+  "name": "jardin-arte",
+
+  // Fecha con la que se fija el comportamiento del runtime. No la cambies sin
+  // leer el changelog de Cloudflare; subirla puede alterar cosas sutiles.
+  "compatibility_date": "2026-09-25",
+
+  "assets": {
+    // Carpeta que genera `astro build`.
+    "directory": "./dist",
+
+    // `/servicios` sirve `dist/servicios/index.html` y normaliza la diagonal
+    // final. Es lo que corresponde al formato de salida de Astro.
+    "html_handling": "auto-trailing-slash",
+
+    // Una URL que no existe devuelve `dist/404.html` con status 404
+    // (src/pages/404.astro). Sin esto saldría el 404 genérico de Cloudflare.
+    "not_found_handling": "404-page"
+  },
+
+  // Métricas de tráfico en el panel de Cloudflare.
+  "observability": {
+    "enabled": true
+  }
+}

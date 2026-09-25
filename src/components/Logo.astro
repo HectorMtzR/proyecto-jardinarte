@@ -1,0 +1,48 @@
+---
+/**
+ * Logotipo oficial de Jardín Arte.
+ *
+ * Hay dos variantes porque el logo original es casi cuadrado y trae el tagline
+ * "DISEÑO, INSTALACIÓN & MANTENIMIENTO" en el 5% inferior:
+ *
+ *   "marca"     → sólo el bloque verde con JARDÍN arte. Es la que va en la barra
+ *                 de navegación: a 56-64 px de alto el tagline del logo completo
+ *                 mediría ~6 px y sería ilegible, así que se recortó.
+ *   "completo"  → el PNG oficial tal cual, con el tagline incluido. Sirve para
+ *                 tamaños grandes (200 px de alto o más).
+ *
+ * En el pie de página se usa "marca" + el tagline como texto real en Jost, que
+ * es el equivalente libre de la Futura del logo. Así se lee nítido a cualquier
+ * tamaño en vez de depender de un PNG diminuto.
+ *
+ * Las variantes se generan del PNG oficial; ver README → "Logo".
+ */
+import { site } from "../data/site";
+
+interface Props {
+  variante?: "marca" | "completo";
+  /** Clases de Tailwind para el tamaño, ej. "h-16 w-auto" */
+  class?: string;
+  /** true en el logo del nav: evita texto alternativo duplicado con el enlace */
+  decorativo?: boolean;
+}
+
+const { variante = "marca", class: clase = "", decorativo = false } = Astro.props;
+
+const fuentes = {
+  marca: { src: "/logo-marca.png", ancho: 168, alto: 168 },
+  completo: { src: "/logo-jardin-arte.png", ancho: 491, alto: 520 },
+} as const;
+
+const { src, ancho, alto } = fuentes[variante];
+---
+
+<img
+  src={src}
+  width={ancho}
+  height={alto}
+  alt={decorativo ? "" : site.nombre}
+  aria-hidden={decorativo ? "true" : undefined}
+  class={clase}
+  decoding="async"
+/>

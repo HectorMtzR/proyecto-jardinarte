@@ -23,8 +23,14 @@ import Layout from "../layouts/Layout.astro";
 
     <!-- Contenido -->
     <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-8">
+      <!-- "alma" va en Pinyon Script para repetir el gesto del logotipo, donde
+           "JARDÍN" es incisa y "arte" es script. Es el ÚNICO lugar del sitio con
+           script: para quitarlo, borra el <span> y deja el texto plano. -->
       <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-background">
-        Tu jardín es el reflejo de tu alma
+        Tu jardín es el reflejo de tu <span
+          class="font-script text-primary text-[1.3em] leading-[1] align-baseline"
+          >alma</span
+        >
       </h1>
       <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
         Creamos espacios que comunican emociones y transforman tu hogar en un estilo de vida vibrante

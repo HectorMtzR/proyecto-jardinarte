@@ -1,0 +1,61 @@
+---
+/**
+ * Página de error 404.
+ *
+ * Astro la genera como `dist/404.html` y Cloudflare la sirve (con status 404)
+ * cuando la URL no existe, gracias a `not_found_handling: "404-page"` en
+ * wrangler.jsonc. En `npm run dev` se ve entrando a cualquier ruta inventada.
+ *
+ * No lleva `site.nav` a mano: el Nav y el Footer los pone el Layout.
+ */
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+---
+
+<Layout
+  titulo="Página no encontrada"
+  descripcion="La página que buscas no existe o cambió de dirección."
+>
+  <section
+    class="min-h-[60vh] flex items-center justify-center px-margin-mobile md:px-margin-desktop py-section-gap"
+  >
+    <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-6">
+      <div
+        class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center text-primary"
+      >
+        <span class="material-symbols-outlined icon-filled text-[2.5rem]" aria-hidden="true">eco</span>
+      </div>
+
+      <p class="font-label-md text-label-md text-outline tracking-widest">ERROR 404</p>
+
+      <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary">
+        Esta vereda no lleva a ningún jardín
+      </h1>
+
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+        La página que buscas no existe o cambió de dirección. Regresa al inicio o escríbenos y con
+        gusto te orientamos.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 mt-2">
+        <a
+          class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-full flex items-center justify-center gap-2 hover:-translate-y-1 hover:shadow-ambient transition-all duration-300"
+          href="/"
+        >
+          Volver al inicio
+          <span class="material-symbols-outlined icon-filled" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a
+          class="bg-transparent border border-outline text-on-surface font-label-md text-label-md px-8 py-4 rounded-full flex items-center justify-center hover:bg-surface-variant transition-all duration-300"
+          href="/contacto"
+        >
+          Contáctanos
+        </a>
+      </div>
+
+      <p class="font-label-md text-label-md text-outline mt-4">
+        {site.nombre} — {site.tagline}
+      </p>
+    </div>
+  </section>
+</Layout>

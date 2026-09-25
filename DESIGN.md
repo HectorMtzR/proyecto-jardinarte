@@ -50,38 +50,38 @@ colors:
   surface-variant: '#e3e2e1'
 typography:
   display-lg:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Marcellus
     fontSize: 56px
-    fontWeight: '700'
-    lineHeight: '1.1'
-    letterSpacing: -0.02em
+    fontWeight: '400'
+    lineHeight: '1.15'
+    letterSpacing: 0em
   headline-lg:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Marcellus
     fontSize: 40px
-    fontWeight: '600'
+    fontWeight: '400'
     lineHeight: '1.2'
   headline-lg-mobile:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Marcellus
     fontSize: 32px
-    fontWeight: '600'
+    fontWeight: '400'
     lineHeight: '1.2'
   headline-md:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: Marcellus
     fontSize: 28px
-    fontWeight: '600'
+    fontWeight: '400'
     lineHeight: '1.3'
   body-lg:
-    fontFamily: Be Vietnam Pro
+    fontFamily: Jost
     fontSize: 18px
     fontWeight: '400'
     lineHeight: '1.6'
   body-md:
-    fontFamily: Be Vietnam Pro
+    fontFamily: Jost
     fontSize: 16px
     fontWeight: '400'
     lineHeight: '1.6'
   label-md:
-    fontFamily: Be Vietnam Pro
+    fontFamily: Jost
     fontSize: 14px
     fontWeight: '600'
     lineHeight: '1.2'
@@ -107,6 +107,24 @@ El sistema de diseño de Jardín Arte se basa en la premisa de que el jardín no
 El estilo visual es una mezcla de **Minimalismo Orgánico y Tactilidad Moderna**. Se utiliza el espacio en blanco generoso no como vacío, sino como aire para que la naturaleza respire. La interfaz debe sentirse viva, utilizando capas suaves y transiciones fluidas que imiten el movimiento de las hojas al viento. Se evita cualquier elemento visual "apagado" o excesivamente corporativo en favor de una estética que celebra la biodiversidad y el bienestar personal.
 
 ## Colors
+
+> **⚠️ Conflicto sin resolver.** Existen TRES verdes distintos en juego:
+>
+> | Origen | Hex | Estado |
+> |---|---|---|
+> | **Logotipo oficial** | `#81be41` | El verde real de la empresa, medido del PNG |
+> | Esta guía (propuesta Stitch) | `#10B981` | Nunca se implementó |
+> | Implementación de Stitch | `#006c49` | Es lo que usa el sitio hoy |
+>
+> El sitio se ve con el verde bosque oscuro `#006c49`, que **no es el de la marca**
+> y contradice el pedido del cliente de una paleta "vistosa y llamativa, no
+> apagada". El verde del logo ya está registrado como `--color-brand` en
+> `src/styles/global.css`, pero la interfaz todavía no lo adopta.
+>
+> **Nota de contraste:** `#81be41` da 2.24:1 contra blanco, por debajo del 4.5:1
+> de WCAG AA. Sirve como fondo con texto oscuro encima, o como acento, pero no
+> lleva texto blanco. Para botones con texto blanco usa `--color-brand-deep`.
+
 La paleta está inspirada en un ecosistema saludable en pleno apogeo.
 
 - **Primario (Esmeralda Vibrante - #10B981):** Representa el crecimiento y la energía vital. Se utiliza para acciones principales y acentos de marca.
@@ -117,11 +135,38 @@ La paleta está inspirada en un ecosistema saludable en pleno apogeo.
 **Nota:** Queda estrictamente prohibido el uso de grises puros. Para estados desactivados o bordes, se deben utilizar versiones desaturadas del verde Bosque o tonos crema.
 
 ## Typography
-La tipografía busca un equilibrio entre la elegancia moderna y la calidez acogedora. 
 
-**Plus Jakarta Sans** se utiliza para los encabezados por su geometría amable y sus terminaciones abiertas, que evocan una sensación de optimismo y claridad. Los pesos más gruesos se reservan para mensajes emocionales de gran impacto.
+> **Actualizado.** La tipografía original de esta guía (Plus Jakarta Sans + Be Vietnam
+> Pro) era una propuesta de Stitch hecha antes de conocer el logotipo. Ahora el
+> sistema deriva del logo oficial.
 
-**Be Vietnam Pro** se emplea para el cuerpo de texto y etiquetas. Su diseño contemporáneo y excelente legibilidad garantizan que la información técnica (como presupuestos o guías de mantenimiento) se sienta accesible y cercana, nunca impositiva.
+El logotipo usa tres tipografías, ninguna con licencia libre para web:
+
+| En el logo | Tipografía | Equivalente en el sitio |
+|---|---|---|
+| `JARDÍN` | Optima | **Marcellus** |
+| `arte` | Vivaldi | **Pinyon Script** |
+| `DISEÑO, INSTALACIÓN & MANTENIMIENTO` | Futura Bold | **Jost** |
+
+**Marcellus** para encabezados. Es una sans incisa: sin remates tradicionales pero
+con las astas ligeramente acampanadas y ápices puntiagudos, exactamente el gesto
+de la palabra "JARDÍN". Aporta la elegancia clásica de la marca.
+Sólo existe en peso 400, por eso los títulos ya no usan bold: pedirlo obliga al
+navegador a simularlo y deforma las letras.
+
+**Jost** para cuerpo de texto, botones y etiquetas. Está diseñada explícitamente a
+partir de Futura, así que hereda las formas geométricas puras del tagline —
+círculos perfectos, vértices puntiagudos, la M de lados rectos. Tiene toda la
+escala de pesos, así que carga el contraste jerárquico que Marcellus no puede dar.
+
+**Pinyon Script** para acentos decorativos y **nada más**. Es una script formal de
+alto contraste, del mismo género que la Vivaldi del logo. Prohibido usarla en
+texto corrido, botones, etiquetas o cualquier cosa informativa: a tamaños
+pequeños es ilegible y penaliza a quien lee con dificultad. Hoy aparece en una
+sola palabra del título de inicio.
+
+La combinación reproduce el contraste del propio logotipo: mayúsculas incisas y
+serenas contra una script expresiva, sobre una base geométrica funcional.
 
 ## Layout & Spacing
 El sistema utiliza un **modelo de rejilla fluida** basado en una unidad base de 8px. 
