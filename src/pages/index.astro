@@ -12,20 +12,20 @@ import Layout from "../layouts/Layout.astro";
     <div class="absolute inset-0 z-0">
       <div
         class="absolute inset-0 bg-cover bg-center"
-        style="background-image: url('/img/inicio-hero.jpg')"
+        style="background-image: url('/img/inicio-hero.webp')"
         role="img"
-        aria-label="Jardín minimalista moderno bañado por la luz suave de la mañana, con helechos verdes y senderos de piedra clara"
+        aria-label="Jardín terminado por Jardín Arte: huellas de piedra que cruzan el pasto hacia una mesa de herrería, bordeadas de roca y macizos de follaje de color"
       >
       </div>
-      <!-- Degradado suave para legibilidad, manteniendo la luminosidad -->
-      <div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent"></div>
+      <!-- Velo de legibilidad (ver .velo-hero en global.css) -->
+      <div class="absolute inset-0 velo-hero"></div>
     </div>
 
     <!-- Contenido -->
     <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center gap-8">
-      <!-- "alma" va en Pinyon Script para repetir el gesto del logotipo, donde
-           "JARDÍN" es incisa y "arte" es script. Es el ÚNICO lugar del sitio con
-           script: para quitarlo, borra el <span> y deja el texto plano. -->
+      <!-- "alma" va en Yellowtail para repetir el gesto del logotipo, donde
+           "JARDÍN" es incisa y "arte" es script de pincel. Es el ÚNICO lugar del
+           sitio con script: para quitarlo, borra el <span> y deja el texto plano. -->
       <h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-background">
         Tu jardín es el reflejo de tu <span
           class="font-script text-primary text-[1.3em] leading-[1] align-baseline"
@@ -74,14 +74,22 @@ import Layout from "../layouts/Layout.astro";
         >
           <img
             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src="/img/inicio-espacios-que-respiran.jpg"
-            alt="Macetas de terracota con plantas colgantes verdes en un patio iluminado por el sol"
+            src="/img/inicio-espacios-que-respiran-1600.webp"
+            srcset="/img/inicio-espacios-que-respiran-800.webp 800w, /img/inicio-espacios-que-respiran-1600.webp 1600w"
+            sizes="(min-width: 768px) 66vw, 100vw"
+            width="1600"
+            height="1067"
+            alt="Macizo de jardín con palma, cícadas, crotos de hoja naranja y arbustos recortados sobre un bordo de roca, frente a un muro blanco"
             loading="eager"
+            decoding="async"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent"></div>
           <div class="absolute bottom-0 left-0 p-8 text-on-primary">
+            <!-- La insignia va en el verde exacto del logo con texto oscuro: es
+                 el uso para el que sirve #81be41. Antes era translúcida con
+                 texto oscuro sobre el degradado negro, y no se leía. -->
             <span
-              class="inline-block bg-tertiary-container/30 backdrop-blur-sm text-on-tertiary-container font-label-md text-label-md px-3 py-1 rounded-full mb-4"
+              class="inline-block bg-brand text-on-brand font-label-md text-label-md px-3 py-1 rounded-full mb-4"
             >
               Diseño Sensorial
             </span>

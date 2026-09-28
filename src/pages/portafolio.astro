@@ -19,13 +19,13 @@ const hayMas = proyectos.length > porPagina;
 
 <Layout
   titulo="Portafolio"
-  descripcion="Una selección de nuestras intervenciones paisajísticas: jardines mediterráneos, patios minimalistas y renovaciones integrales."
+  descripcion="Trabajos reales de Jardín Arte: diseño de jardines, instalación de pasto, xerojardines con cactáceas, macetas de interior y mantenimiento."
 >
   <!-- ==================================================== HEADER ======== -->
   <div class="w-full px-margin-mobile md:px-margin-desktop py-section-gap max-w-7xl mx-auto text-center md:text-left relative">
     <div
       class="absolute inset-0 -z-10 bg-cover bg-center opacity-10 pointer-events-none"
-      style="background-image: url('/img/portafolio-fondo.jpg')"
+      style="background-image: url('/img/portafolio-fondo.webp')"
       aria-hidden="true"
     >
     </div>
@@ -75,9 +75,14 @@ const hayMas = proyectos.length > porPagina;
             <div class="overflow-hidden">
               <img
                 class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
-                src={proyecto.imagen}
+                src={`/img/${proyecto.imagen}-${proyecto.anchoMax}.webp`}
+                srcset={`/img/${proyecto.imagen}-600.webp 600w, /img/${proyecto.imagen}-${proyecto.anchoMax}.webp ${proyecto.anchoMax}w`}
+                sizes="(min-width: 1024px) 380px, (min-width: 768px) 45vw, 100vw"
+                width={proyecto.ancho}
+                height={proyecto.alto}
                 alt={proyecto.alt}
                 loading={i < 3 ? "eager" : "lazy"}
+                decoding="async"
               />
             </div>
             <div class="p-6">
@@ -131,10 +136,14 @@ const hayMas = proyectos.length > porPagina;
 
 <style>
   /* Chip activo. Se define aquí (y no con la variante aria-pressed: de
-     Tailwind) para que gane siempre sobre el hover del chip inactivo. */
+     Tailwind) para que gane siempre sobre el hover del chip inactivo.
+
+     Va en el verde exacto del logo: es el uso que le corresponde a #81be41
+     (relleno grande con texto oscuro, 7.6:1). Antes usaba --color-primary-fixed
+     y quedaba casi igual que los chips inactivos. */
   #filtros [aria-pressed="true"] {
-    background-color: var(--color-primary-fixed);
-    color: var(--color-on-primary-fixed);
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
   }
 </style>
 

@@ -5,7 +5,7 @@
  * un servicio edita ese archivo, no este.
  */
 import Layout from "../layouts/Layout.astro";
-import { servicios } from "../data/servicios";
+import { servicios, imagenServicio } from "../data/servicios";
 import { whatsappUrl } from "../data/site";
 ---
 
@@ -41,7 +41,7 @@ import { whatsappUrl } from "../data/site";
 
   <!-- ================================================= SERVICIOS ======== -->
   <section
-    class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright relative -mt-16 z-20 rounded-t-[40px] shadow-[0_-20px_40px_-15px_rgba(0,108,73,0.05)]"
+    class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-bright relative -mt-16 z-20 rounded-t-[40px] shadow-[0_-20px_40px_-15px_rgba(74,124,38,0.08)]"
   >
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter lg:gap-[40px]">
       {
@@ -50,9 +50,14 @@ import { whatsappUrl } from "../data/site";
             <div class="relative h-64 overflow-hidden rounded-t-[24px]">
               <img
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                src={servicio.imagen}
+                src={`/img/${servicio.imagen}-1600.webp`}
+                srcset={`/img/${servicio.imagen}-800.webp 800w, /img/${servicio.imagen}-1600.webp 1600w`}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                width={imagenServicio.ancho}
+                height={imagenServicio.alto}
                 alt={servicio.alt}
                 loading="lazy"
+                decoding="async"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               <div class="absolute bottom-6 left-6 flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm text-primary">
@@ -98,7 +103,7 @@ import { whatsappUrl } from "../data/site";
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
         <a
-          class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-md text-label-md hover:bg-surface-tint transition-all shadow-lg shadow-primary/20 hover:-translate-y-0.5 duration-300"
+          class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-md text-label-md hover:bg-brand-deep transition-all shadow-lg shadow-primary/20 hover:-translate-y-0.5 duration-300"
           href={whatsappUrl("¡Hola! Quisiera solicitar una consulta inicial.")}
           target="_blank"
           rel="noopener noreferrer"

@@ -1,48 +1,48 @@
 ---
 name: Jardín Arte
 colors:
-  surface: '#faf9f8'
-  surface-dim: '#dadad9'
-  surface-bright: '#faf9f8'
+  surface: '#fbfcf8'
+  surface-dim: '#dbe3cd'
+  surface-bright: '#fbfcf8'
   surface-container-lowest: '#ffffff'
-  surface-container-low: '#f4f3f2'
-  surface-container: '#eeeeed'
-  surface-container-high: '#e9e8e7'
-  surface-container-highest: '#e3e2e1'
+  surface-container-low: '#f4f7ee'
+  surface-container: '#edf2e3'
+  surface-container-high: '#e6edd9'
+  surface-container-highest: '#dfe8d0'
   on-surface: '#1a1c1c'
-  on-surface-variant: '#3c4a42'
-  inverse-surface: '#2f3130'
-  inverse-on-surface: '#f1f0f0'
-  outline: '#6c7a71'
-  outline-variant: '#bbcabf'
-  surface-tint: '#006c49'
-  primary: '#006c49'
+  on-surface-variant: '#3f4a38'
+  inverse-surface: '#2c3128'
+  inverse-on-surface: '#f1f3ec'
+  outline: '#6f7a63'
+  outline-variant: '#c3d1b0'
+  surface-tint: '#4a7c26'
+  primary: '#4a7c26'
   on-primary: '#ffffff'
-  primary-container: '#10b981'
-  on-primary-container: '#00422b'
-  inverse-primary: '#4edea3'
-  secondary: '#8e4e14'
+  primary-container: '#81be41'
+  on-primary-container: '#1f3d0c'
+  inverse-primary: '#a7d96a'
+  secondary: '#a85420'
   on-secondary: '#ffffff'
-  secondary-container: '#ffab69'
-  on-secondary-container: '#783d01'
-  tertiary: '#2b6954'
+  secondary-container: '#f0c08f'
+  on-secondary-container: '#6b3410'
+  tertiary: '#3f6b1e'
   on-tertiary: '#ffffff'
-  tertiary-container: '#71af97'
-  on-tertiary-container: '#004231'
+  tertiary-container: '#a7d96a'
+  on-tertiary-container: '#1f3d0c'
   error: '#ba1a1a'
   on-error: '#ffffff'
   error-container: '#ffdad6'
   on-error-container: '#93000a'
-  primary-fixed: '#6ffbbe'
-  primary-fixed-dim: '#4edea3'
-  on-primary-fixed: '#002113'
-  on-primary-fixed-variant: '#005236'
-  secondary-fixed: '#ffdcc4'
-  secondary-fixed-dim: '#ffb780'
-  on-secondary-fixed: '#2f1400'
-  on-secondary-fixed-variant: '#6f3800'
-  tertiary-fixed: '#b0f0d6'
-  tertiary-fixed-dim: '#95d3ba'
+  primary-fixed: '#dcf0bf'
+  primary-fixed-dim: '#a7d96a'
+  on-primary-fixed: '#1f3d0c'
+  on-primary-fixed-variant: '#3f6b1e'
+  secondary-fixed: '#fbe3c9'
+  secondary-fixed-dim: '#f0c08f'
+  on-secondary-fixed: '#3d1d06'
+  on-secondary-fixed-variant: '#6b3410'
+  tertiary-fixed: '#dcf0bf'
+  tertiary-fixed-dim: '#a7d96a'
   on-tertiary-fixed: '#002117'
   on-tertiary-fixed-variant: '#0b513d'
   background: '#faf9f8'
@@ -108,31 +108,41 @@ El estilo visual es una mezcla de **Minimalismo Orgánico y Tactilidad Moderna**
 
 ## Colors
 
-> **⚠️ Conflicto sin resolver.** Existen TRES verdes distintos en juego:
->
-> | Origen | Hex | Estado |
-> |---|---|---|
-> | **Logotipo oficial** | `#81be41` | El verde real de la empresa, medido del PNG |
-> | Esta guía (propuesta Stitch) | `#10B981` | Nunca se implementó |
-> | Implementación de Stitch | `#006c49` | Es lo que usa el sitio hoy |
->
-> El sitio se ve con el verde bosque oscuro `#006c49`, que **no es el de la marca**
-> y contradice el pedido del cliente de una paleta "vistosa y llamativa, no
-> apagada". El verde del logo ya está registrado como `--color-brand` en
-> `src/styles/global.css`, pero la interfaz todavía no lo adopta.
->
-> **Nota de contraste:** `#81be41` da 2.24:1 contra blanco, por debajo del 4.5:1
-> de WCAG AA. Sirve como fondo con texto oscuro encima, o como acento, pero no
-> lleva texto blanco. Para botones con texto blanco usa `--color-brand-deep`.
+> **Resuelto.** La paleta ya deriva del logotipo oficial. Antes convivían tres
+> verdes distintos: el del logo (`#81be41`), una propuesta de esta guía que nunca
+> se implementó (`#10B981`) y el verde bosque que Stitch había dejado en el sitio
+> (`#006c49`). Se eliminaron los dos últimos.
 
-La paleta está inspirada en un ecosistema saludable en pleno apogeo.
+Al contar los píxeles de `public/logo-jardin-arte.png` sólo aparecen tres colores
+reales: `#81be41`, blanco y negro. Todo lo demás es antialiasing. La marca es
+monocroma, así que la paleta no se interpreta: se construye escalando ese verde.
 
-- **Primario (Esmeralda Vibrante - #10B981):** Representa el crecimiento y la energía vital. Se utiliza para acciones principales y acentos de marca.
-- **Secundario (Terracota Suave - #F4A261):** Aporta calidez terrenal y contraste. Utilizado en elementos que requieren calidez, como botones secundarios o detalles decorativos.
-- **Terciario (Bosque Profundo - #064E3B):** Proporciona profundidad y legibilidad. Reservado para textos de encabezado y fondos que necesitan un contraste sofisticado.
-- **Neutro (Arena Blanca - #FDFCFB):** Un blanco con matices cálidos para evitar la frialdad del blanco puro (#FFFFFF), sirviendo como lienzo principal.
+`#81be41` en HSL es 88° / 49% / 50°, un verde-amarillo vivo tipo manzana. No es
+verde bosque ni verde salvia.
 
-**Nota:** Queda estrictamente prohibido el uso de grises puros. Para estados desactivados o bordes, se deben utilizar versiones desaturadas del verde Bosque o tonos crema.
+**La restricción que ordena toda la escala** es el contraste: `#81be41` da 2.24:1
+contra blanco, muy por debajo del 4.5:1 de WCAG AA. El logotipo lo usa con texto
+blanco y ahí está bien (los logotipos están exentos y el texto es grande), pero
+en la interfaz no puede llevar texto blanco encima ni usarse como color de texto.
+De ahí los tres escalones:
+
+| Token | Hex | Papel | Contraste sobre blanco |
+|---|---|---|---|
+| `brand` | `#81be41` | El verde del logo. Protagonista visual: rellenos grandes, chips, insignias. **Siempre con texto oscuro.** | 2.24:1 — sólo como fondo |
+| `primary` | `#4a7c26` | Verde hoja. Carga el texto, los enlaces y los botones sólidos. | 5.00:1 ✅ AA |
+| `tertiary` | `#3f6b1e` | Oliva profundo. Hovers y enlaces secundarios. | 6.30:1 ✅ AA |
+| `brand-deep` | `#2e5e1b` | Verde oscuro para bloques invertidos y hovers de botón. | 7.68:1 ✅ AA |
+| `brand-soft` | `#eaf4dc` | Fondos suaves y superficies teñidas. | — |
+
+- **Secundario (Barro — `#a85420`):** aporta la calidez terrenal que el logo, al
+  ser monocromo, no puede dar. No es un color inventado: sale de las fotos reales
+  del cliente, donde se repiten las macetas de barro, la corteza roja y la grava
+  tepetate. 5.31:1 sobre blanco ✅ AA.
+- **Neutro (`#fbfcf8`):** blanco desplazado hacia el verde, nunca blanco puro.
+
+**Nota:** queda estrictamente prohibido el uso de grises puros. La escala de
+superficies completa (`surface-*`) está teñida de verde por esta razón; la
+anterior (`#faf9f8` → `#e3e2e1`) era gris neutro y contradecía esta regla.
 
 ## Typography
 
@@ -145,7 +155,7 @@ El logotipo usa tres tipografías, ninguna con licencia libre para web:
 | En el logo | Tipografía | Equivalente en el sitio |
 |---|---|---|
 | `JARDÍN` | Optima | **Marcellus** |
-| `arte` | Vivaldi | **Pinyon Script** |
+| `arte` | Vivaldi | **Yellowtail** |
 | `DISEÑO, INSTALACIÓN & MANTENIMIENTO` | Futura Bold | **Jost** |
 
 **Marcellus** para encabezados. Es una sans incisa: sin remates tradicionales pero
@@ -159,11 +169,14 @@ partir de Futura, así que hereda las formas geométricas puras del tagline —
 círculos perfectos, vértices puntiagudos, la M de lados rectos. Tiene toda la
 escala de pesos, así que carga el contraste jerárquico que Marcellus no puede dar.
 
-**Pinyon Script** para acentos decorativos y **nada más**. Es una script formal de
-alto contraste, del mismo género que la Vivaldi del logo. Prohibido usarla en
-texto corrido, botones, etiquetas o cualquier cosa informativa: a tamaños
-pequeños es ilegible y penaliza a quien lee con dificultad. Hoy aparece en una
-sola palabra del título de inicio.
+**Yellowtail** para acentos decorativos y **nada más**. Antes aquí estaba Pinyon
+Script, que es una copperplate formal: trazo fino, contraste altísimo, eje muy
+vertical. El `arte` del logo es justo lo contrario — pincel fluido, casi
+monolínea, bucles anchos y un trazo de salida largo —, así que Pinyon contradecía
+el gesto que debía imitar. Yellowtail lo reproduce. Prohibido usarla en texto
+corrido, botones, etiquetas o cualquier cosa informativa: a tamaños pequeños es
+ilegible y penaliza a quien lee con dificultad. Hoy aparece en una sola palabra
+del título de inicio.
 
 La combinación reproduce el contraste del propio logotipo: mayúsculas incisas y
 serenas contra una script expresiva, sobre una base geométrica funcional.
@@ -196,7 +209,7 @@ Los contenedores de imágenes y las tarjetas de servicios utilizan el radio `rou
 - **Botón de Galería:** Estilo "Ghost" con borde fino en Verde Bosque y transiciones de opacidad.
 
 ### Tarjetas de Servicio
-Deben incluir una imagen superior con esquinas redondeadas, seguida de un título en Plus Jakarta Sans y una descripción breve. El contenedor no lleva borde, sino una sombra ambiental muy suave para dar la sensación de que "flota" sobre el césped de la interfaz.
+Deben incluir una imagen superior con esquinas redondeadas, seguida de un título en Marcellus y una descripción breve. El contenedor no lleva borde, sino una sombra ambiental muy suave para dar la sensación de que "flota" sobre el césped de la interfaz.
 
 ### Galería de Portfolio
 Diseño tipo "Masonry" para reflejar la irregularidad natural de un jardín. Las imágenes deben tener un ligero zoom suave al hacer hover para invitar a la exploración.

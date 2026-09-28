@@ -22,85 +22,100 @@
 
 @theme {
   /* ---------------------------------------------------------------- COLORES
-     Paleta Material You generada por Stitch. Los tres colores de marca:
-       primary   #006c49  verde bosque    (acciones principales)
-       secondary #8e4e14  terracota       (CTAs cálidos, "contacto")
-       tertiary  #2b6954  verde medio
+     Paleta derivada del logotipo oficial (public/logo-jardin-arte.png).
 
-     NOTA: DESIGN.md describe la paleta con otros hex (primary #10B981,
-     secondary #F4A261, tertiary #064E3B). Los valores de abajo son los que
-     Stitch usó realmente y los que se ven en los screenshots de
-     _stitch-original/. Si el cliente aprueba la paleta de DESIGN.md,
-     cámbialos aquí. */
+     El logo es MONOCROMO: al contar sus píxeles sólo aparecen tres valores
+     reales — #81be41 (el fondo de la hoja), blanco (las letras) y negro (el
+     tagline). Todo lo demás es antialiasing. Así que la identidad no se
+     "interpreta": se construye escalando ese único verde.
 
-  /* VERDE DE MARCA — extraído del logo oficial (public/logo-jardin-arte.png).
-     Es el verde real de la empresa, no una interpretación.
+     #81be41 en HSL es 88° / 49% / 50% → un verde-amarillo vivo, tipo manzana.
+     NO es verde bosque. La paleta anterior (primary #006c49) venía de Stitch y
+     no tenía relación con la marca.
 
-     ⚠️ CONTRASTE: #81be41 contra blanco da 2.24:1, por debajo del 4.5:1 que
-     exige WCAG AA para texto. El logo lo usa con texto blanco y eso está bien
-     (los logotipos están exentos y ahí el texto es grande), pero en la interfaz
-     NO se debe poner texto blanco sobre este verde. Para eso está --color-brand-deep,
-     que sí pasa contra blanco. Usa --color-on-brand (oscuro) sobre el verde claro. */
+     ⚠️ CONTRASTE — esta es la restricción que ordena toda la escala:
+     #81be41 sobre blanco da 2.24:1, muy por debajo del 4.5:1 de WCAG AA. El
+     logo lo usa con texto blanco y ahí está bien (los logotipos están exentos y
+     el texto es grande), pero en la interfaz NO se puede poner texto blanco
+     encima ni usarlo como color de texto.
+
+     De ahí los tres escalones:
+       brand    #81be41  el verde del logo. PROTAGONISTA VISUAL: rellenos
+                         grandes, chips, insignias. Siempre con texto oscuro.
+       primary  #4a7c26  verde hoja. Carga el texto y los botones sólidos.
+                         5.00:1 sobre blanco ✅ AA
+       tertiary #3f6b1e  oliva profundo. Hovers y enlaces secundarios.
+                         6.30:1 sobre blanco ✅ AA
+
+     El secundario NO sale del logo (es monocromo): sale de las fotos reales del
+     cliente, donde se repiten macetas de barro, corteza roja y grava tepetate.
+     #a85420 es ese barro. 5.31:1 sobre blanco ✅ AA */
+
   --color-brand: #81be41;
   --color-on-brand: #1a1c1c;
   --color-brand-soft: #eaf4dc;
-  --color-brand-deep: #4a7c26;
+  --color-brand-deep: #2e5e1b;
 
-  --color-primary: #006c49;
+  --color-primary: #4a7c26;
   --color-on-primary: #ffffff;
-  --color-primary-container: #10b981;
-  --color-on-primary-container: #00422b;
-  --color-inverse-primary: #4edea3;
+  /* El container ES el verde del logo: es donde la marca se ve tal cual. */
+  --color-primary-container: #81be41;
+  --color-on-primary-container: #1f3d0c;
+  --color-inverse-primary: #a7d96a;
 
-  --color-secondary: #8e4e14;
+  --color-secondary: #a85420;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #ffab69;
-  --color-on-secondary-container: #783d01;
+  --color-secondary-container: #f0c08f;
+  --color-on-secondary-container: #6b3410;
 
-  --color-tertiary: #2b6954;
+  --color-tertiary: #3f6b1e;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #71af97;
-  --color-on-tertiary-container: #004231;
+  --color-tertiary-container: #a7d96a;
+  --color-on-tertiary-container: #1f3d0c;
 
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
 
-  /* Superficies: escala tonal usada para separar secciones sin bordes */
-  --color-background: #faf9f8;
+  /* Superficies: escala tonal para separar secciones sin dibujar bordes.
+     Todas llevan un matiz verde. DESIGN.md prohíbe los grises puros y la escala
+     anterior (#faf9f8 → #e3e2e1) era gris neutro; ésta desplaza el tono hacia
+     el verde de la marca para que el blanco del sitio se sienta "de jardín". */
+  --color-background: #fbfcf8;
   --color-on-background: #1a1c1c;
-  --color-surface: #faf9f8;
+  --color-surface: #fbfcf8;
   --color-on-surface: #1a1c1c;
-  --color-surface-dim: #dadad9;
-  --color-surface-bright: #faf9f8;
+  --color-surface-dim: #dbe3cd;
+  --color-surface-bright: #fbfcf8;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f4f3f2;
-  --color-surface-container: #eeeeed;
-  --color-surface-container-high: #e9e8e7;
-  --color-surface-container-highest: #e3e2e1;
-  --color-surface-variant: #e3e2e1;
-  --color-on-surface-variant: #3c4a42;
-  --color-surface-tint: #006c49;
-  --color-inverse-surface: #2f3130;
-  --color-inverse-on-surface: #f1f0f0;
+  --color-surface-container-low: #f4f7ee;
+  --color-surface-container: #edf2e3;
+  --color-surface-container-high: #e6edd9;
+  --color-surface-container-highest: #dfe8d0;
+  --color-surface-variant: #e2ebd4;
+  --color-on-surface-variant: #3f4a38;
+  --color-surface-tint: #4a7c26;
+  --color-inverse-surface: #2c3128;
+  --color-inverse-on-surface: #f1f3ec;
 
-  --color-outline: #6c7a71;
-  --color-outline-variant: #bbcabf;
+  --color-outline: #6f7a63;
+  --color-outline-variant: #c3d1b0;
 
-  /* Colores "fixed": no cambian entre tema claro y oscuro */
-  --color-primary-fixed: #6ffbbe;
-  --color-primary-fixed-dim: #4edea3;
-  --color-on-primary-fixed: #002113;
-  --color-on-primary-fixed-variant: #005236;
-  --color-secondary-fixed: #ffdcc4;
-  --color-secondary-fixed-dim: #ffb780;
-  --color-on-secondary-fixed: #2f1400;
-  --color-on-secondary-fixed-variant: #6f3800;
-  --color-tertiary-fixed: #b0f0d6;
-  --color-tertiary-fixed-dim: #95d3ba;
-  --color-on-tertiary-fixed: #002117;
-  --color-on-tertiary-fixed-variant: #0b513d;
+  /* Colores "fixed": no cambian entre tema claro y oscuro.
+     Los usa el chip activo del portafolio y la tarjeta "Minimalismo Orgánico". */
+  --color-primary-fixed: #dcf0bf;
+  --color-primary-fixed-dim: #a7d96a;
+  --color-on-primary-fixed: #1f3d0c;
+  --color-on-primary-fixed-variant: #3f6b1e;
+  --color-secondary-fixed: #fbe3c9;
+  --color-secondary-fixed-dim: #f0c08f;
+  --color-on-secondary-fixed: #3d1d06;
+  --color-on-secondary-fixed-variant: #6b3410;
+  --color-tertiary-fixed: #dcf0bf;
+  --color-tertiary-fixed-dim: #a7d96a;
+  --color-on-tertiary-fixed: #1f3d0c;
+  --color-on-tertiary-fixed-variant: #3f6b1e;
 
   /* ------------------------------------------------------------ TIPOGRAFÍA
      Las tres familias se eligieron para hacer eco del logotipo. El logo usa
@@ -114,10 +129,14 @@
        Futura Bold  →  Jost            texto, botones y etiquetas. Jost está
                                        diseñada explícitamente a partir de
                                        Futura; es la más fiel que existe libre.
-       Vivaldi      →  Pinyon Script   SOLO acentos decorativos. Es una script
-                                       formal de alto contraste como "arte".
+       Vivaldi      →  Yellowtail      SOLO acentos decorativos.
 
-     ⚠️ Pinyon Script no se debe usar para texto corrido, botones ni nada
+     Sobre la script: antes estaba Pinyon Script, que es una copperplate formal
+     —trazo fino, contraste altísimo, muy vertical—. El "arte" del logo es lo
+     contrario: pincel fluido, casi monolínea, bucles anchos y un trazo de
+     salida largo. Yellowtail reproduce ese gesto; Pinyon lo contradecía.
+
+     ⚠️ Yellowtail no se debe usar para texto corrido, botones ni nada
      informativo: a tamaños pequeños es ilegible. Una palabra suelta y grande.
 
      ⚠️ Marcellus sólo tiene peso 400. Por eso los títulos bajaron de 600/700
@@ -133,7 +152,7 @@
   --font-body-lg: "Jost", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
   --font-body-md: "Jost", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
   --font-label-md: "Jost", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
-  --font-script: "Pinyon Script", "Segoe Script", cursive;
+  --font-script: "Yellowtail", "Segoe Script", cursive;
 
   /* Los títulos van en peso 400 porque Marcellus no tiene bold.
      El letter-spacing negativo del display también se relajó: Marcellus es más
@@ -190,7 +209,7 @@
      Sombras "aireadas": radio amplio, opacidad baja, teñidas de verde
      para mantener la armonía cromática (nunca gris neutro). */
 
-  --shadow-ambient: 0 20px 40px -10px rgba(0, 108, 73, 0.08);
+  --shadow-ambient: 0 20px 40px -10px rgba(74, 124, 38, 0.14);
 }
 
 @layer base {
@@ -257,6 +276,30 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* Velo del hero de inicio.
+     El degradado vertical que traía Stitch (from-background/90 → transparent)
+     bastaba con los renders de IA, que eran planos y de bajo contraste. Las
+     fotos reales del cliente tienen mucho más detalle y el texto se perdía
+     encima. Este velo suma un halo claro centrado justo detrás del bloque de
+     texto, así el jardín sigue viéndose nítido en los bordes y el titular se
+     lee. Se apoya en --color-background para que no haya ningún color suelto. */
+  .velo-hero {
+    --velo: var(--color-background);
+    background:
+      radial-gradient(
+        72% 55% at 50% 44%,
+        color-mix(in srgb, var(--velo) 94%, transparent) 0%,
+        color-mix(in srgb, var(--velo) 62%, transparent) 46%,
+        transparent 76%
+      ),
+      linear-gradient(
+        to top,
+        var(--velo) 0%,
+        color-mix(in srgb, var(--velo) 45%, transparent) 38%,
+        transparent 72%
+      );
   }
 
   /* Capa tonal: degradado sutil entre superficies para separar secciones */

@@ -30,6 +30,10 @@ Antes de dar por terminado un cambio: `npm run build` y `npm run check`
 - **Código y comentarios en español**, igual que el resto del proyecto.
 - **Iconos:** al usar un Material Symbol nuevo hay que agregarlo al arreglo
   `iconos` en `src/data/site.ts`, o no se descarga y se ve como texto.
+- **Las fotos no se ponen a mano en `public/img/`.** Los originales viven en
+  `assets/jardines/` (no se publican) y se convierten con
+  `node scripts/optimizar-fotos.mjs`, que genera WebP en dos anchos y aplica la
+  orientación EXIF. Agregar una foto = agregarla al `MANIFIESTO` de ese script.
 - **`_stitch-original/`** es el export original de Stitch, archivado como
   referencia visual. Es de solo lectura: no lo edites ni importes nada de ahí.
   Está excluido del escaneo de Tailwind vía `@source not`.
@@ -40,8 +44,12 @@ Antes de dar por terminado un cambio: `npm run build` y `npm run check`
 ## Estado
 
 El número de WhatsApp, el correo y las redes sociales son placeholders marcados
-con `⚠️` en `src/data/site.ts`. Las 12 imágenes de `public/img/` son las que
-generó Stitch con IA, pendientes de reemplazar por fotos del cliente.
+con `⚠️` en `src/data/site.ts`.
+
+Las imágenes generadas con IA por Stitch ya se reemplazaron por fotos reales del
+cliente. Lo que falta en el acervo: fotos del equipo trabajando, pares de "antes
+y después", y más material de mantenimiento (esa categoría del portafolio sólo
+tiene dos entradas, ambas de capturas de pantalla).
 
 ## Documentación
 

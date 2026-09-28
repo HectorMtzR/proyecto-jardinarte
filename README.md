@@ -56,7 +56,9 @@ src/
    ├─ contacto.astro      → /contacto
    └─ 404.astro           → cualquier URL que no exista
 
-public/img/               ← imágenes (se sirven tal cual desde /img/...)
+public/img/               ← fotos ya optimizadas en WebP (se sirven desde /img/...)
+assets/jardines/          ← fotos originales del cliente (JPEG de cámara, NO se publican)
+scripts/optimizar-fotos.mjs ← convierte assets/jardines/ → public/img/
 public/_headers           ← cabeceras de seguridad y caché (Cloudflare)
 wrangler.jsonc            ← despliegue en Cloudflare Workers
 DESIGN.md                 ← sistema de diseño: la intención detrás de cada decisión
@@ -70,9 +72,10 @@ DESIGN.md                 ← sistema de diseño: la intención detrás de cada 
 | Cambiar el precio del pasto | `src/data/site.ts` → `cotizador.costoPorM2` | Cambia el cálculo y el texto "Basado en $X por m²" |
 | Agregar/quitar redes sociales | `src/data/site.ts` → `redes` | Si está vacío `""`, el icono no aparece |
 | Agregar un servicio | `src/data/servicios.ts` | La tarjeta se genera sola |
-| Agregar un proyecto al portafolio | `src/data/proyectos.ts` | Pon la foto en `public/img/` primero |
+| Agregar un proyecto al portafolio | `src/data/proyectos.ts` | Primero pasa la foto por `scripts/optimizar-fotos.mjs` |
 | Agregar una categoría de filtro | `src/data/proyectos.ts` → `categorias` | Los chips se generan solos |
 | Cambiar el verde de la marca | `src/styles/global.css` → `--color-primary` | Un solo lugar, todo el sitio |
+| Reemplazar una foto del sitio | `scripts/optimizar-fotos.mjs` → `MANIFIESTO` | Corre el script y actualiza las medidas en `src/data/` |
 | Cambiar una tipografía | `src/styles/global.css` → `--font-*` | Actualiza también el `<link>` en `Layout.astro` |
 | Reordenar el menú | `src/data/site.ts` → `nav` | El orden aquí es el orden en menú y footer |
 | Cambiar textos de una sección | la página en `src/pages/` | Los títulos y párrafos largos viven ahí |
@@ -80,15 +83,30 @@ DESIGN.md                 ← sistema de diseño: la intención detrás de cada 
 
 ### Agregar un proyecto al portafolio (ejemplo completo)
 
-1. Guarda la foto en `public/img/proyecto-jardin-lopez.jpg` (~1000 px de ancho).
-2. Agrega en `src/data/proyectos.ts`:
+Las fotos NO se ponen a mano en `public/img/`: se pasan por el optimizador, que
+las convierte a WebP en dos anchos y respeta la orientación EXIF (varias fotos de
+teléfono vienen marcadas como giradas y sin eso se publican acostadas).
+
+1. Guarda el JPEG original en `assets/jardines/jardin-lopez.jpg`.
+2. Agrégalo al `MANIFIESTO` de `scripts/optimizar-fotos.mjs`:
+
+```js
+{ origen: "jardin-lopez.jpg", nombre: "proyecto-jardin-lopez", proporcion: null, anchos: [600, 1200] },
+```
+
+3. Corre `node scripts/optimizar-fotos.mjs`. Al final imprime el ancho y alto de
+   cada archivo generado.
+4. Agrega en `src/data/proyectos.ts`, copiando esas medidas:
 
 ```ts
 {
   titulo: "Jardín Residencia López",
   descripcion: "Rediseño integral con especies nativas de bajo consumo de agua.",
-  categoria: "Mediterráneo",
-  imagen: "/img/proyecto-jardin-lopez.jpg",
+  categoria: "Diseño",
+  imagen: "proyecto-jardin-lopez",
+  anchoMax: 1200,
+  ancho: 1200,
+  alto: 900,
   alt: "Jardín con especies nativas y sendero de piedra",
 },
 ```
@@ -116,13 +134,13 @@ Están marcados con `⚠️` en `src/data/site.ts`:
       Los botones no funcionan hasta que se reemplace.
 - [ ] **Correo de contacto** y teléfono fijo.
 - [ ] **URLs de Facebook e Instagram**.
-- [ ] **Fotos reales.** Las 12 imágenes en `public/img/` son las que generó
-      Stitch con IA: sirven de placeholder, pero no son jardines del cliente.
-- [ ] **Decidir la paleta — es el pendiente más importante.** El logo oficial usa
-      un verde-lima brillante (`#81be41`) pero el sitio está pintado con un verde
-      bosque oscuro (`#006c49`) que no es el de la marca. El cliente pidió
-      explícitamente una gama de verdes "vistosa y llamativa, no apagada".
-      Ver `DESIGN.md` → Colors.
+- [ ] **Más fotos de mantenimiento.** La categoría "Mantenimiento" del portafolio
+      sólo tiene dos entradas, y las dos vienen de capturas de pantalla de
+      Facebook (~1080 px). Alcanzan para la galería, pero no para un hero ni un
+      fondo. Convendría pedir fotos de cámara de trabajos de mantenimiento.
+- [ ] **Fotos del equipo trabajando.** No hay ninguna en el acervo, así que la
+      tarjeta "Instalación" de `/servicios` muestra el resultado y no el proceso.
+- [ ] **Fotos de antes y después.** No hay pares en el acervo actual.
 - [ ] **Dominio final.** Se configura con la variable `SITE_URL` en el panel de
       Cloudflare, sin tocar código (ver "Publicar"). Mientras no esté puesta, el
       sitio asume `jardinarte.mx` y la miniatura al compartir por WhatsApp no
